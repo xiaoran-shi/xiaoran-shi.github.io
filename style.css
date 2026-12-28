@@ -1,0 +1,255 @@
+html {
+  font-size: 100%;
+  overflow-y: scroll;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2em 1.25em 3em;
+  background: #fefefe;
+  color: #444;
+  font-family: Georgia, Palatino, "Palatino Linotype", Times, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Links: classic academic / Wikipedia palette */
+a {
+  color: #0645ad;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #0b0080;
+}
+
+a:hover {
+  color: #06e;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #faa700;
+}
+
+a:focus-visible {
+  outline: thin dotted #444;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(255, 255, 0, 0.3);
+  color: #000;
+}
+
+/* Header profile block */
+.profile {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 1.75em;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border: 1px solid #e6e6e6;
+}
+
+.info h1 {
+  margin: 0 0 0.35em;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #111;
+}
+
+.info h1 a,
+.info h1 a:visited {
+  color: #111;
+}
+
+.info h1 a:hover {
+  color: #06e;
+}
+
+.affiliation {
+  margin: 0 0 1em;
+}
+
+.contact {
+  font-style: italic;
+  margin: 0 0 1em;
+}
+
+.emails {
+  margin: 0.85em 0 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.85em;
+  margin-top: 1em;
+}
+
+.tabs a.active,
+.tabs a.active:visited {
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Content panels */
+.panel {
+  border-top: 1px solid #eee;
+  padding-top: 0.5em;
+}
+
+.panel h2 {
+  margin: 0.7em 0 0.6em;
+  font-size: 1.45em;
+  font-weight: normal;
+  line-height: 1.2;
+  color: #111;
+}
+
+.panel h3 {
+  margin: 1.2em 0 0.5em;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #111;
+}
+
+.panel p {
+  margin: 0 0 1em;
+}
+
+.pub-list {
+  margin: 0.75em 0 1em;
+  padding-left: 2em;
+}
+
+.pub-list li {
+  margin-bottom: 0.85em;
+}
+
+/* Notes list (optional expandable entries) */
+.note-list {
+  list-style: none;
+  margin: 0.75em 0 1em;
+  padding: 0;
+}
+
+.note-list li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 0.75em;
+  padding: 0.35em 0;
+}
+
+.note-list .date {
+  color: #666;
+  font-family: monospace;
+  font-size: 0.92em;
+  padding-top: 0.15em;
+}
+
+.note-list summary {
+  cursor: pointer;
+  color: #0645ad;
+}
+
+.note-list summary:hover {
+  color: #06e;
+  text-decoration: underline;
+}
+
+.note-list details p {
+  margin: 0.5em 0 0.75em;
+  color: #444;
+}
+
+/* Responsive */
+@media only screen and (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  body {
+    padding: 1.25em 1em 2.5em;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .photo img {
+    max-width: 180px;
+  }
+
+  .note-list li {
+    grid-template-columns: 1fr;
+    gap: 0.15em;
+  }
+}
+
+/* Print */
+@media print {
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    filter: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 100%;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .panel {
+    display: block !important;
+    border-top: 1px solid #aaa;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 90%;
+  }
+
+  .photo img {
+    border: 0;
+  }
+}

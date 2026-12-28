@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiaoran Shi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="profile">
+      <div class="photo">
+        <img src="avatar.jpg" width="220" alt="Xiaoran Shi">
+      </div>
+
+      <div class="info">
+        <!-- 毕业后如果想在姓名后加学位，可改为：Xiaoran Shi, B.Eng. 或 Xiaoran Shi, B.S. -->
+        <h1><a href="#biography">Xiaoran Shi</a></h1>
+
+        <p class="affiliation">
+          <!-- 如果你的学位是理学学士可改为 B.S.；如果是硕士在读可改为 M.S. Student -->
+          B.Eng. Student in Biomedical Engineering<br>
+          <a href="https://www.ccmu.edu.cn/" target="_blank" rel="noopener">Capital Medical University</a><br>
+          Joint Training Program, <a href="https://ev.buaa.edu.cn/" target="_blank" rel="noopener">Beihang University</a>
+        </p>
+
+        <address class="contact">
+          Beijing, China<br>
+          <a href="https://github.com/xiaoran-shi" target="_blank" rel="noopener">GitHub</a>
+          <p class="emails">
+            xiaoranshi at buaa dot edu dot cn<br>
+            xiaoranshi at mail dot ccmu dot edu dot cn<br>
+            xiaoranshi at sohu dot com
+          </p>
+        </address>
+
+        <nav class="tabs" aria-label="Sections">
+          <a href="#biography" data-tab="biography">[biography]</a>
+          <a href="#research" data-tab="research">[research]</a>
+          <a href="#publications" data-tab="publications">[publications]</a>
+          <a href="#notes" data-tab="notes">[notes]</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="biography" class="panel">
+      <h2>Biography</h2>
+      <!-- 在这里填写你的个人简介，例如：
+      <p>...</p>
+      -->
+    </section>
+
+    <section id="research" class="panel" hidden>
+      <h2>Research</h2>
+      <!-- 在这里填写你的研究兴趣或项目，例如：
+      <p>...</p>
+      <h3>Research Interests</h3>
+      <ul>
+        <li>...</li>
+      </ul>
+      -->
+    </section>
+
+    <section id="publications" class="panel" hidden>
+      <h2>Publications</h2>
+      <!-- 有论文后取消注释即可自动倒序编号：
+      <ol class="pub-list" reversed>
+        <li>
+          Authors. <b><a href="https://...">Title.</a></b> <i>Journal / Conference.</i> Year.
+        </li>
+      </ol>
+      -->
+    </section>
+
+    <section id="notes" class="panel" hidden>
+      <h2>Notes</h2>
+      <!-- 添加笔记模板（按时间倒序复制即可）：
+      <ul class="note-list">
+        <li>
+          <span class="date">2026-12</span>
+          <details>
+            <summary>Note title</summary>
+            <p>Note content here.</p>
+          </details>
+        </li>
+      </ul>
+      -->
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = ["biography", "research", "publications", "notes"];
+      var links = document.querySelectorAll(".tabs a[data-tab]");
+
+      function showTab(id) {
+        if (tabs.indexOf(id) === -1) id = "biography";
+        tabs.forEach(function (name) {
+          var panel = document.getElementById(name);
+          if (panel) panel.hidden = name !== id;
+        });
+        links.forEach(function (link) {
+          var active = link.getAttribute("data-tab") === id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      function syncFromHash() {
+        var id = location.hash ? location.hash.slice(1) : "biography";
+        showTab(id);
+      }
+
+      window.addEventListener("hashchange", syncFromHash);
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>
