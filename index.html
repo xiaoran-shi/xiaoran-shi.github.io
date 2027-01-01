@@ -6,7 +6,7 @@
   <title>Xiaoran Shi</title>
   <!-- 网页标签图标：使用仓库根目录的 shi-music.svg -->
   <link rel="icon" type="image/svg+xml" href="shi-music.svg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main class="container">
@@ -35,7 +35,6 @@
         <nav class="tabs" aria-label="Sections">
           <a href="#biography" data-tab="biography">[biography]</a>
           <a href="#research" data-tab="research">[research]</a>
-          <a href="#publications" data-tab="publications">[publications]</a>
           <a href="#notes" data-tab="notes">[notes]</a>
         </nav>
       </div>
@@ -58,11 +57,7 @@
       <p>
         His research interests lie at the intersection of artificial intelligence, medical imaging, bioinformatics, and computational biology.
       </p>
-    </section>
-
-    <section id="publications" class="panel" hidden>
-      <h2>Publications</h2>
-      <p>None.</p>
+      <h3>Publications</h3>
       <!-- 有论文后取消注释即可自动倒序编号：
       <ol class="pub-list" reversed>
         <li>
@@ -90,7 +85,7 @@
 
   <script>
     (function () {
-      var tabs = ["biography", "research", "publications", "notes"];
+      var tabs = ["biography", "research", "notes"];
       var links = document.querySelectorAll(".tabs a[data-tab]");
 
       function showTab(id) {
