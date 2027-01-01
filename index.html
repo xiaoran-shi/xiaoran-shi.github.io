@@ -36,6 +36,7 @@
           <a href="#biography" data-tab="biography">[biography]</a>
           <a href="#research" data-tab="research">[research]</a>
           <a href="#notes" data-tab="notes">[notes]</a>
+          <a href="#events" data-tab="events">[events]</a>
         </nav>
       </div>
     </header>
@@ -81,11 +82,20 @@
       </ul>
       -->
     </section>
+
+    <section id="events" class="panel" hidden>
+      <h2>Events</h2>
+      <!-- 添加动态模板（按时间倒序复制即可）：
+      <ul class="timeline">
+        <li><span class="date">2027.01</span><span>Event description here.</span></li>
+      </ul>
+      -->
+    </section>
   </main>
 
   <script>
     (function () {
-      var tabs = ["biography", "research", "notes"];
+      var tabs = ["biography", "research", "notes", "events"];
       var links = document.querySelectorAll(".tabs a[data-tab]");
 
       function showTab(id) {
